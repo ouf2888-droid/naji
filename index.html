@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عصارة ناجي | منشأة سلطان - أصل الطعم الطبيعي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        brand: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#0b4f3a',
+                        emeraldDarker: '#073526',
+                        emeraldBrand: '#116d51',
+                        mangoGold: '#ffbe0b',
+                        mangoLight: '#ffd166',
+                        mangoElectric: '#ff6b00',
+                        warmCream: '#fffdf7',
+                        berryRuby: '#ff2e63',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        @keyframes progressFill { from { width: 0%; } to { width: 100%; } }
+        .splash-progress { animation: progressFill 2.8s linear forwards; }
+        @keyframes logoPopIn { 0% { transform: scale(0.45) rotate(-10deg); opacity: 0; } 60% { transform: scale(1.06) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        @keyframes brandRevealFromLogo { 0% { opacity: 0; transform: translateY(-28px) scale(0.75); letter-spacing: 0.35em; filter: blur(4px); } 100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.08em; filter: blur(0); } }
+        .animate-logo-pop { animation: logoPopIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-brand-reveal { opacity: 0; animation: brandRevealFromLogo 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards; }
+        @keyframes blenderBlend {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-14deg) scale(1.08); }
+            40% { transform: rotate(14deg) scale(1.12); }
+            60% { transform: rotate(-12deg) scale(1.08); }
+            80% { transform: rotate(12deg) scale(1.06); }
+        }
+        .animate-blender { animation: blenderBlend 0.55s ease-in-out infinite; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-warmCream text-slate-900 antialiased overflow-x-hidden">
+
+    <div id="splash-screen" class="fixed inset-0 z-[100] bg-emeraldDeep flex flex-col items-center justify-center p-6 text-center transition-all duration-700 ease-out">
+        <div class="relative z-10 flex flex-col items-center max-w-sm w-full space-y-5">
+            <div class="w-28 h-28 rounded-[2.2rem] bg-gradient-to-br from-emeraldBrand to-emeraldDarker border-2 border-mangoGold/70 shadow-2xl flex items-center justify-center animate-logo-pop">
+                <svg class="w-20 h-20" viewBox="0 0 120 120" fill="none">
+                    <path d="M72 34C72 20 88 12 96 14C94 28 84 38 72 34Z" fill="#22c55e" stroke="#fbbf24" stroke-width="2"/>
+                    <path d="M60 44L70 18L80 18" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M32 46H88L79 98C78.2 102.6 74.2 106 69.5 106H50.5C45.8 106 41.8 102.6 41 98L32 46Z" fill="#04271c" stroke="#f59e0b" stroke-width="4"/>
+                    <path d="M37 56H83L76 95C75.5 97.8 73.1 99.8 70.2 99.8H49.8C46.9 99.8 44.5 97.8 44 95L37 56Z" fill="#fbbf24"/>
+                </svg>
+            </div>
+            <div class="space-y-1.5 animate-brand-reveal" dir="ltr">
+                <h1 class="font-brand text-5xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-mangoLight via-mangoGold to-orange-400">Naji</h1>
+                <p class="text-xs sm:text-sm font-black uppercase tracking-[0.38em] text-emerald-100/90">JUICE BAR</p>
+                <p class="inline-flex items-center gap-2 bg-emeraldBrand/80 border border-mangoGold/40 text-mangoLight px-4 py-1 rounded-full text-[11px] font-bold mt-2" dir="rtl">
+                    <span class="w-2 h-2 rounded-full bg-mangoGold animate-pulse"></span> منشأة سلطان • المنوفية
+                </p>
+            </div>
+            <div class="w-56 h-1.5 bg-emeraldBrand rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-mangoLight to-mangoElectric splash-progress rounded-full"></div>
+            </div>
+            <button onclick="closeSplash()" class="mt-2 bg-gradient-to-l from-mangoGold to-mangoElectric text-emeraldDeep font-black text-base px-10 py-3.5 rounded-2xl shadow-xl active:scale-95 transition-all">تصفح المنيو</button>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-30 bg-emeraldDeep/95 backdrop-blur-md text-white border-b border-emerald-800/80 shadow-md">
+        <div class="flex items-center justify-between h-16 px-3 sm:px-6">
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-emeraldBrand text-mangoLight flex items-center justify-center"><i class="fa-solid fa-bars-staggered text-lg"></i></button>
+                <button onclick="selectCategory('all')" class="flex items-center gap-2.5 text-right" dir="ltr">
+                    <span class="font-brand text-lg sm:text-xl font-black text-white">Naji <span class="text-mangoLight">Juice</span></span>
+                </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="tel:01203937743" class="hidden sm:inline-flex items-center gap-1.5 bg-emeraldBrand text-emerald-100 border border-emerald-700 px-3 py-2 rounded-xl text-xs font-bold">
+                    <i class="fa-solid fa-phone text-mangoLight"></i>
+                    <span dir="ltr">01203937743</span>
+                </a>
+                <button onclick="toggleCart()" class="relative bg-gradient-to-l from-mangoGold to-mangoElectric text-emeraldDeep font-black px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="header-cart-badge" class="bg-berryRuby text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-[calc(100vh-4rem)] relative">
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-16 right-0 z-50 lg:z-20 w-72 h-screen lg:h-[calc(100vh-4rem)] bg-emeraldDeep text-white flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="p-4 overflow-y-auto flex-1"><nav id="sidebar-nav" class="space-y-2"></nav></div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-28">
+            <div id="mobile-chips" class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-4 mb-2"></div>
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/70 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span id="current-section-badge" class="inline-block bg-emeraldDeep/10 text-emeraldDeep text-xs font-black px-3 py-1 rounded-full"></span>
+                    <h2 id="current-section-title" class="text-2xl sm:text-3xl font-black text-emeraldDeep"></h2>
+                    <p id="current-section-desc" class="text-xs sm:text-sm text-slate-600 font-semibold"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="unavailable-filter-btn" type="button" onclick="toggleUnavailableFilter()" class="inline-flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200 px-3.5 py-2 rounded-2xl text-xs font-black"><i class="fa-solid fa-eye-slash"></i><span>غير متوفر</span></button>
+                    <button type="button" onclick="toggleAvailabilityManager()" class="inline-flex items-center gap-2 bg-emeraldDeep text-mangoLight px-3.5 py-2 rounded-2xl text-xs font-black"><i class="fa-solid fa-sliders"></i><span>متوفر</span></button>
+                    <div class="inline-flex items-center gap-2 bg-warmCream border border-amber-200 px-4 py-2 rounded-2xl">
+                        <span class="text-xs font-bold text-slate-600">عدد الأصناف:</span>
+                        <span id="section-item-count" class="text-sm font-black text-emeraldDeep">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6 relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 text-emeraldDeep/70 text-sm"></i>
+                <input id="menu-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="ابحث عن مشروب أو نكهة..." class="w-full bg-white border border-amber-200/90 rounded-2xl pr-11 pl-11 py-3 text-xs sm:text-sm font-bold shadow-sm">
+                <button id="clear-search-btn" type="button" onclick="clearSearch()" class="hidden absolute left-3 w-7 h-7 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="availability-panel" class="hidden bg-white rounded-3xl p-5 border-2 border-emeraldDeep/20 shadow-md mb-6 space-y-4">
+                <div class="flex items-center justify-between"><h3 class="font-black text-emeraldDeep text-base">تحديد الأصناف المتوفرة حالياً</h3><button type="button" onclick="toggleAvailabilityManager()" class="w-9 h-9 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div>
+                <div id="availability-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto"></div>
+            </div>
+
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6"></div>
+        </main>
+    </div>
+
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-30 lg:hidden hidden">
+        <button onclick="toggleCart()" class="w-full bg-emeraldDeep text-white rounded-2xl p-3.5 shadow-2xl flex items-center justify-between">
+            <span id="floating-cart-count" class="w-8 h-8 rounded-xl bg-mangoGold text-emeraldDeep font-black text-sm flex items-center justify-center">0</span>
+            <span class="font-black text-sm">عرض السلة وإتمام الطلب</span>
+            <span id="floating-cart-total" class="font-black text-mangoLight text-base">0 ج.م</span>
+        </button>
+    </div>
+
+    <div id="sheet-overlay" onclick="closeItemSheet()" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+    <div id="item-sheet" class="fixed bottom-0 inset-x-0 z-[60] max-w-2xl mx-auto bg-warmCream rounded-t-[2rem] shadow-2xl transform translate-y-full transition-transform duration-300 hidden">
+        <div id="sheet-content" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto"></div>
+    </div>
+
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 z-50 w-full max-w-md h-screen bg-warmCream shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300">
+        <div class="p-4 bg-emeraldDeep text-white flex items-center justify-between">
+            <div><h3 class="font-black text-base">سلة طلباتك</h3><span id="cart-subtitle" class="text-[11px] text-emerald-300 font-bold">0 أصناف</span></div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-emeraldBrand text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <div id="blender-splash" class="hidden min-h-[65vh] px-4 rounded-3xl bg-white border border-amber-200/80 flex flex-col items-center justify-center text-center space-y-3">
+                <div class="w-24 h-24 rounded-2xl bg-mangoGold/20 flex items-center justify-center text-6xl animate-blender">🥤</div>
+                <p class="font-black text-emeraldDeep text-lg">بنضربلك الأوردر طازج...</p>
+            </div>
+            <div id="cart-body-content" class="space-y-4">
+                <div id="empty-cart" class="text-center py-16 space-y-2"><h4 class="font-black text-emeraldDeep text-lg">السلة لسه فاضية!</h4></div>
+                <div id="cart-items" class="space-y-3"></div>
+                <div id="checkout-form" class="hidden bg-white rounded-3xl p-4 border border-slate-200 space-y-3">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-order-type="dinein" onclick="setOrderType('dinein')" class="order-type-btn py-2.5 rounded-xl text-xs font-bold border">في المكان</button>
+                        <button type="button" data-order-type="delivery" onclick="setOrderType('delivery')" class="order-type-btn py-2.5 rounded-xl text-xs font-extrabold border-2 border-emeraldDeep bg-emeraldDeep text-mangoLight">توصيل (+15)</button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" data-sugar="بدون" onclick="setSugar('بدون')" class="sugar-btn py-2 rounded-xl text-xs font-bold border">بدون</button>
+                        <button type="button" data-sugar="خفيف" onclick="setSugar('خفيف')" class="sugar-btn py-2 rounded-xl text-xs font-bold border">خفيف</button>
+                        <button type="button" data-sugar="مظبوط" onclick="setSugar('مظبوط')" class="sugar-btn py-2 rounded-xl text-xs font-extrabold border-2 border-emeraldDeep bg-emeraldDeep text-mangoLight">مظبوط</button>
+                        <button type="button" data-sugar="زيادة" onclick="setSugar('زيادة')" class="sugar-btn py-2 rounded-xl text-xs font-bold border">زيادة</button>
+                    </div>
+                    <input id="cust-name" type="text" placeholder="الاسم بالكامل" class="w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs font-bold">
+                    <input id="cust-phone" type="tel" placeholder="رقم التليفون" class="w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs font-bold">
+                    <div id="address-field-wrapper"><input id="cust-address" type="text" placeholder="العنوان في منشأة سلطان" class="w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>
+                    <textarea id="cust-notes" rows="2" placeholder="ملاحظات إضافية" class="w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs font-bold"></textarea>
+                </div>
+            </div>
+        </div>
+        <div id="cart-footer" class="hidden p-4 bg-white border-t space-y-2.5">
+            <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-emerald-50 text-emeraldDeep text-xs font-extrabold">
+                <span id="eta-label">وقت التوصيل المتوقع:</span>
+                <span id="eta-value" class="bg-emeraldDeep text-mangoLight px-2.5 py-1 rounded-xl">25 - 35 دقيقة</span>
+            </div>
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>الأصناف:</span><span id="cart-subtotal-price">0 ج.م</span></div>
+            <div id="delivery-fee-row" class="flex justify-between text-xs font-bold text-mangoElectric"><span>التوصيل:</span><span id="cart-delivery-price">15 ج.م</span></div>
+            <div class="flex justify-between pt-1 border-t"><span class="text-sm font-bold">الإجمالي:</span><span id="cart-total-price" class="text-xl font-black text-emeraldDeep">0 ج.م</span></div>
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-[#25D366] text-white font-black text-sm py-3.5 rounded-2xl">إرسال الطلب عبر واتساب</button>
+        </div>
+    </aside>
+
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[110] bg-emeraldDeep text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-extrabold transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none"><span id="toast-text"></span></div>
+
+    <script>
+        const WHATSAPP_NUMBER = "201203937743";
+        const DELIVERY_FEE = 15;
+        const STORAGE_AVAILABILITY_KEY = 'naji_juice_availability_v1';
+
+        const categories = [
+            { id: 'all', name: 'كل الأصناف', shortName: 'الكل', emoji: '🍹', icon: 'fa-solid fa-border-all', desc: 'استعرض جميع العصائر الطبيعية، الكوكتيلات، السموذي، والحلويات الطازجة.' },
+            { id: 'sugarcane', name: 'القصب والطبيعي', shortName: 'القصب والطبيعي', emoji: '🌿', icon: 'fa-solid fa-leaf', desc: 'عصير قصب سكر مصري أصيل، سوبيا، تمر هندي، خروب، وكركديه مثلج.' },
+            { id: 'cocktail', name: 'كوكتيلات ناجي سبيشال', shortName: 'كوكتيلات', emoji: '👑', icon: 'fa-solid fa-crown', desc: 'فخفخينا ناجي، أفوكادو بالمكسرات، وميكسات طبقات طبيعية 100%.' },
+            { id: 'smoothie', name: 'سموذي وميلك شيك', shortName: 'سموذي وشيك', emoji: '🥤', icon: 'fa-solid fa-blender', desc: 'قوام كريمي مثلج بنكهات المانجو والفراولة والأوريو واللوتس.' },
+            { id: 'cold', name: 'مشروبات باردة وصيف', shortName: 'بارد وموهيتو', emoji: '🧊', icon: 'fa-solid fa-snowflake', desc: 'موهيتو فوار، آيس كوفي كراميل، وليموناضة بالنعناع المثلج.' },
+            { id: 'icecream', name: 'آيس كريم بكل أنواعه', shortName: 'آيس كريم', emoji: '🍨', icon: 'fa-solid fa-ice-cream', desc: 'بولات آيس كريم كريمية، كاسات أوريو ولوتس، وفستق، وبوكسات عائلية مثلجة.' },
+            { id: 'desserts', name: 'الحلويات والفواكه', shortName: 'حلويات', emoji: '🍇', icon: 'fa-solid fa-bowl-food', desc: 'سلطة فواكه سبيشال بالقشطة والعسل وأرز باللبن بالمكسرات والمانجو.' }
+        ];
+
+        const POMEGRANATE_SVG = `<svg viewBox="0 0 64 64" class="w-[1em] h-[1em] inline-block align-middle" fill="none"><path d="M25 14L22 7L29 11L32 5L35 11L42 7L39 14" fill="#9f1239" stroke="#4c0519" stroke-width="2.5"/><circle cx="32" cy="36" r="21" fill="#be123c" stroke="#4c0519" stroke-width="3"/></svg>`;
+        function renderOriginIcon(item, extraClass = '') {
+            if (item && item.id === 'sc10') return `<span class="${extraClass}">${POMEGRANATE_SVG}</span>`;
+            return `<span class="${extraClass}">${(item && item.originEmoji) || '🍹'}</span>`;
+        }
+
+        const menuItems = [
+            { id: 'sc1', category: 'sugarcane', name: 'قصب صافي', originEmoji: '🎋', desc: 'عصير قصب سكر مصري أصيل.', badge: 'أصل العصارة', badgeClass: 'bg-emerald-700 text-white', bgGrad: 'from-[#d9f99d] via-[#bef264] to-[#65a30d]', sizes: [{ label: 'صغير', price: 10 }, { label: 'وسط', price: 15 }, { label: 'كبير', price: 20 }, { label: 'لتر', price: 40 }] },
+            { id: 'sc2', category: 'sugarcane', name: 'قصب بالليمون', originEmoji: '🍋', desc: 'قصب فريش مع ليمون بلدي.', badge: 'الأكثر طلباً', badgeClass: 'bg-mangoGold text-emeraldDeep', bgGrad: 'from-[#fef08a] via-[#d9f99d] to-[#65a30d]', sizes: [{ label: 'صغير', price: 12 }, { label: 'وسط', price: 17 }, { label: 'كبير', price: 22 }, { label: 'لتر', price: 45 }] },
+            { id: 'sc3', category: 'sugarcane', name: 'قصب بالنعناع الفريش', originEmoji: '🌿', desc: 'نعناع بلدي طازج مع قصب مثلج.', badge: 'منعش', badgeClass: 'bg-emerald-600 text-white', bgGrad: 'from-[#bbf7d0] via-[#4ade80] to-[#15803d]', sizes: [{ label: 'صغير', price: 12 }, { label: 'وسط', price: 17 }, { label: 'كبير', price: 22 }, { label: 'لتر', price: 45 }] },
+            { id: 'sc9', category: 'sugarcane', name: 'مانجو طبيعي', originEmoji: '🥭', desc: 'مانجو سكري وعويسي طازج.', badge: 'الأكثر طلباً', badgeClass: 'bg-mangoGold text-emeraldDeep', bgGrad: 'from-[#fef08a] via-[#f59e0b] to-[#ea580c]', sizes: [{ label: 'صغير', price: 25 }, { label: 'وسط', price: 35 }, { label: 'كبير', price: 45 }, { label: 'لتر', price: 85 }] },
+            { id: 'sc10', category: 'sugarcane', name: 'عصير رمان طبيعي', originEmoji: '🔴', desc: 'رمان معصور طازج.', badge: 'فريش', badgeClass: 'bg-rose-600 text-white', bgGrad: 'from-[#fda4af] via-[#e11d48] to-[#881337]', sizes: [{ label: 'صغير', price: 25 }, { label: 'وسط', price: 35 }, { label: 'كبير', price: 45 }, { label: 'لتر', price: 85 }] },
+            { id: 'ck1', category: 'cocktail', name: 'فخفخينا ناجي', originEmoji: '👑', desc: 'طبقات فواكه طازجة مع آيس كريم ومكسرات.', badge: 'سبيشال', badgeClass: 'bg-mangoGold text-emeraldDeep', bgGrad: 'from-[#fde68a] via-[#fb7185] to-[#7c3aed]', sizes: [{ label: 'وسط', price: 45 }, { label: 'كبير', price: 60 }] },
+            { id: 'sm1', category: 'smoothie', name: 'ميلك شيك أوريو', originEmoji: '🍪', desc: 'قوام كريمي مثلج مع بسكويت أوريو.', badge: 'الأكثر طلباً', badgeClass: 'bg-slate-900 text-white', bgGrad: 'from-[#e2e8f0] via-[#64748b] to-[#1e293b]', sizes: [{ label: 'وسط', price: 40 }, { label: 'كبير', price: 55 }] },
+            { id: 'cd1', category: 'cold', name: 'موهيتو نعناع وليمون', originEmoji: '🧊', desc: 'فوار مثلج مع نعناع وليمون طازج.', badge: 'منعش', badgeClass: 'bg-cyan-700 text-white', bgGrad: 'from-[#cffafe] via-[#22d3ee] to-[#0e7490]', sizes: [{ label: 'وسط', price: 30 }, { label: 'كبير', price: 40 }] },
+            { id: 'ic1', category: 'icecream', name: 'كأس آيس كريم ميكس', originEmoji: '🍨', desc: 'بولات آيس كريم كريمية بنكهات متنوعة.', badge: 'مثلج', badgeClass: 'bg-pink-600 text-white', bgGrad: 'from-[#fce7f3] via-[#f472b6] to-[#be185d]', sizes: [{ label: 'بولة', price: 20 }, { label: 'كأس', price: 45 }, { label: 'بوكس', price: 110 }] },
+            { id: 'ds1', category: 'desserts', name: 'سلطة فواكه بالقشطة', originEmoji: '🍇', desc: 'فواكه موسمية طازجة مع قشطة وعسل.', badge: 'طازج', badgeClass: 'bg-amber-600 text-white', bgGrad: 'from-[#fef3c7] via-[#fb923c] to-[#b45309]', sizes: [{ label: 'وسط', price: 35 }, { label: 'كبير', price: 50 }] }
+        ];
+
+        let activeCategory = 'all', searchQuery = '', showOnlyUnavailable = false, cart = [], orderType = 'delivery', sugarLevel = 'مظبوط';
+        const selectedSizes = {};
+        let availabilityMap = loadAvailabilityMap(), blenderTimer = null;
+
+        function loadAvailabilityMap() { try { return JSON.parse(localStorage.getItem(STORAGE_AVAILABILITY_KEY) || '{}'); } catch { return {}; } }
+        function saveAvailabilityMap() { try { localStorage.setItem(STORAGE_AVAILABILITY_KEY, JSON.stringify(availabilityMap)); } catch {} }
+        function isItemAvailable(item) { return item && Object.prototype.hasOwnProperty.call(availabilityMap, item.id) ? Boolean(availabilityMap[item.id]) : true; }
+        function toggleItemAvailability(id) { availabilityMap[id] = !isItemAvailable({ id }); saveAvailabilityMap(); renderAvailabilityList(); renderMenu(); }
+        function closeSplash() { const s = document.getElementById('splash-screen'); if (!s) return; s.classList.add('opacity-0', 'pointer-events-none'); setTimeout(() => s.classList.add('hidden'), 450); }
+        function toggleSidebar() { document.getElementById('sidebar')?.classList.toggle('translate-x-full'); document.getElementById('sidebar-overlay')?.classList.toggle('hidden'); }
+        function selectCategory(catId) { activeCategory = catId; renderCategories(); renderMenu(); }
+        function handleSearchInput(val) { searchQuery = (val || '').trim().toLowerCase(); document.getElementById('clear-search-btn')?.classList.toggle('hidden', !searchQuery); renderMenu(); }
+        function clearSearch() { const i = document.getElementById('menu-search-input'); if (i) i.value = ''; handleSearchInput(''); }
+        function toggleUnavailableFilter() { showOnlyUnavailable = !showOnlyUnavailable; renderMenu(); }
+        function toggleAvailabilityManager() { const p = document.getElementById('availability-panel'); if (!p) return; p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) renderAvailabilityList(); }
+        function selectCardSize(id, idx) { selectedSizes[id] = idx; renderMenu(); }
+        function selectSheetSize(id, idx) { selectedSizes[id] = idx; const item = menuItems.find(i => i.id === id); if (item) { renderSheetContent(item, idx); renderMenu(); } }
+        function addFromSheet(id) { addToCart(id); closeItemSheet(); }
+        function closeItemSheet() { document.getElementById('item-sheet')?.classList.add('translate-y-full'); setTimeout(() => document.getElementById('item-sheet')?.classList.add('hidden'), 280); document.getElementById('sheet-overlay')?.classList.add('hidden'); }
+
+        function renderCategories() {
+            const nav = document.getElementById('sidebar-nav'), chips = document.getElementById('mobile-chips');
+            if (nav) nav.innerHTML = categories.map(c => `<button type="button" onclick="selectCategory('${c.id}'); if(window.innerWidth<1024)toggleSidebar();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-black ${c.id===activeCategory?'bg-mangoGold text-emeraldDeep':'bg-emeraldBrand/50 text-emerald-100'}"><span>${c.name}</span><span>${c.emoji}</span></button>`).join('');
+            if (chips) chips.innerHTML = categories.map(c => `<button type="button" onclick="selectCategory('${c.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-black border ${c.id===activeCategory?'bg-emeraldDeep text-mangoLight':'bg-white text-slate-700'}">${c.emoji} ${c.shortName}</button>`).join('');
+        }
+
+        function renderAvailabilityList() {
+            const list = document.getElementById('availability-list'); if (!list) return;
+            list.innerHTML = menuItems.map(item => `<button type="button" onclick="toggleItemAvailability('${item.id}')" class="flex items-center justify-between px-3 py-2.5 rounded-2xl border text-xs font-black ${isItemAvailable(item)?'bg-emerald-50 text-emeraldDeep':'bg-rose-50 text-rose-700'}"><span>${item.name}</span><span>${isItemAvailable(item)?'متوفر':'غير متوفر'}</span></button>`).join('');
+        }
+
+        function renderMenu() {
+            const cat = categories.find(c => c.id === activeCategory) || categories[0];
+            document.getElementById('current-section-badge').textContent = `${cat.emoji} ${cat.shortName}`;
+            document.getElementById('current-section-title').textContent = cat.name;
+            document.getElementById('current-section-desc').textContent = cat.desc;
+            const filtered = menuItems.filter(item => (activeCategory==='all'||item.category===activeCategory) && (!searchQuery||item.name.toLowerCase().includes(searchQuery)) && (!showOnlyUnavailable||!isItemAvailable(item)));
+            document.getElementById('section-item-count').textContent = String(filtered.length);
+            document.getElementById('menu-grid').innerHTML = filtered.map(item => {
+                const avail = isItemAvailable(item), idx = selectedSizes[item.id] ?? 0, sz = item.sizes[idx] || item.sizes[0];
+                return `<article class="bg-white rounded-3xl border border-amber-200/70 overflow-hidden flex flex-col"><div onclick="openItemSheet('${item.id}')" class="cursor-pointer h-36 bg-gradient-to-br ${item.bgGrad} flex items-center justify-center text-6xl">${renderOriginIcon(item)}</div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div class="flex justify-between"><h3 class="font-black text-emeraldDeep">${item.name}</h3><span class="font-black text-mangoElectric">${sz.price} ج.م</span></div>${avail?`<button type="button" onclick="addToCart('${item.id}')" class="w-full bg-emeraldDeep text-white font-black text-xs py-2.5 rounded-2xl">إضافة للسلة (${sz.price} ج.م)</button>`:`<div class="bg-rose-50 text-rose-700 rounded-2xl py-2 text-xs font-black text-center">غير متوفر</div>`}</div></article>`;
+            }).join('');
+        }
+
+        function openItemSheet(id) {
+            const item = menuItems.find(i => i.id === id); if (!item) return;
+            renderSheetContent(item, selectedSizes[id] ?? 0);
+            document.getElementById('sheet-overlay').classList.remove('hidden');
+            const s = document.getElementById('item-sheet'); s.classList.remove('hidden'); requestAnimationFrame(() => s.classList.remove('translate-y-full'));
+        }
+
+        function renderSheetContent(item, idx) {
+            const sz = item.sizes[idx] || item.sizes[0];
+            document.getElementById('sheet-content').innerHTML = `<div class="rounded-3xl bg-gradient-to-br ${item.bgGrad} p-6 text-center text-7xl">${renderOriginIcon(item)}</div><h3 class="text-xl font-black text-emeraldDeep">${item.name}</h3><p class="text-xs text-slate-600">${item.desc}</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${item.sizes.map((s,i)=>`<button type="button" onclick="selectSheetSize('${item.id}',${i})" class="py-2 rounded-2xl text-xs font-black border ${i===idx?'bg-emeraldDeep text-mangoLight':'bg-white'}">${s.label} (${s.price})</button>`).join('')}</div><button type="button" onclick="addFromSheet('${item.id}')" class="w-full bg-mangoGold text-emeraldDeep font-black py-3.5 rounded-2xl">إضافة — ${sz.price} ج.م</button>`;
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id); if (!item || !isItemAvailable(item)) return;
+            const sz = item.sizes[selectedSizes[id] ?? 0] || item.sizes[0], key = `${id}_${sz.label}`;
+            const ex = cart.find(c => c.key === key);
+            if (ex) ex.qty += 1; else cart.push({ key, id, name: item.name, size: sz.label, price: sz.price, bgGrad: item.bgGrad, qty: 1 });
+            updateCartUI(); showToast(`تمت إضافة ${item.name}`);
+        }
+
+        function changeCartQty(key, d) { const i = cart.findIndex(c => c.key === key); if (i===-1) return; cart[i].qty += d; if (cart[i].qty<=0) cart.splice(i,1); updateCartUI(); }
+        function toggleCart() {
+            const d = document.getElementById('cart-drawer'), o = document.getElementById('cart-overlay'), closed = d.classList.contains('-translate-x-full');
+            o.classList.toggle('hidden', !closed); d.classList.toggle('-translate-x-full', !closed);
+            if (closed) {
+                clearTimeout(blenderTimer);
+                document.getElementById('blender-splash').classList.remove('hidden');
+                document.getElementById('cart-body-content').classList.add('hidden');
+                document.getElementById('cart-footer').classList.add('hidden');
+                blenderTimer = setTimeout(() => { document.getElementById('blender-splash').classList.add('hidden'); document.getElementById('cart-body-content').classList.remove('hidden'); updateCartUI(); }, 850);
+            }
+        }
+        function setOrderType(t) { orderType = t; document.getElementById('address-field-wrapper').classList.toggle('hidden', t!=='delivery'); updateCartUI(); }
+        function setSugar(l) { sugarLevel = l; }
+        function getEta() { const q = cart.reduce((s,c)=>s+c.qty,0), p = Math.min(25,8+q*3); return orderType==='delivery'?`${p+12} - ${p+22} دقيقة`:`${p} - ${p+7} دقيقة`; }
+
+        function updateCartUI() {
+            const q = cart.reduce((s,c)=>s+c.qty,0), sub = cart.reduce((s,c)=>s+c.price*c.qty,0), fee = q>0&&orderType==='delivery'?DELIVERY_FEE:0, tot = sub+fee;
+            document.getElementById('header-cart-badge').textContent = String(q);
+            document.getElementById('cart-subtitle').textContent = `${q} أصناف`;
+            document.getElementById('floating-cart-count').textContent = String(q);
+            document.getElementById('floating-cart-total').textContent = `${tot} ج.م`;
+            document.getElementById('floating-cart-bar').classList.toggle('hidden', q===0);
+            document.getElementById('empty-cart').classList.toggle('hidden', q>0);
+            document.getElementById('checkout-form').classList.toggle('hidden', q===0);
+            if (q>0 && document.getElementById('blender-splash').classList.contains('hidden')) document.getElementById('cart-footer').classList.remove('hidden');
+            else document.getElementById('cart-footer').classList.add('hidden');
+            document.getElementById('cart-items').innerHTML = cart.map(c=>`<div class="bg-white rounded-2xl p-3 border flex justify-between items-center"><div><h5 class="font-black text-emeraldDeep text-xs">${c.name}</h5><p class="text-[11px] text-slate-500">${c.size} • ${c.price} ج.م</p></div><div class="flex items-center gap-1.5"><button onclick="changeCartQty('${c.key}',-1)" class="w-7 h-7 rounded-lg bg-slate-100 font-black">-</button><span class="text-xs font-black">${c.qty}</span><button onclick="changeCartQty('${c.key}',1)" class="w-7 h-7 rounded-lg bg-emeraldDeep text-mangoLight font-black">+</button></div></div>`).join('');
+            document.getElementById('eta-value').textContent = getEta();
+            document.getElementById('cart-subtotal-price').textContent = `${sub} ج.م`;
+            document.getElementById('delivery-fee-row').classList.toggle('hidden', orderType!=='delivery');
+            document.getElementById('cart-total-price').textContent = `${tot} ج.م`;
+        }
+
+        function sendWhatsAppOrder() {
+            const name = document.getElementById('cust-name').value.trim(), phone = document.getElementById('cust-phone').value.trim(), addr = document.getElementById('cust-address').value.trim();
+            if (!name || !phone || (orderType==='delivery'&&!addr)) { showToast('كمل بيانات الطلب الأول'); return; }
+            const lines = ['🍹 *طلب جديد - عصارة ناجي*', ...cart.map(c=>`• ${c.name} (${c.size}) × ${c.qty}`), `الوقت: ${getEta()}`, `الاسم: ${name}`, `التليفون: ${phone}`];
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+        }
+
+        function showToast(t) { const el = document.getElementById('toast'); document.getElementById('toast-text').textContent = t; el.classList.remove('-translate-y-24','opacity-0'); clearTimeout(window.__tt); window.__tt = setTimeout(()=>el.classList.add('-translate-y-24','opacity-0'),2500); }
+        document.addEventListener('DOMContentLoaded', () => { renderCategories(); renderMenu(); updateCartUI(); setTimeout(closeSplash, 2900); });
+    </script>
+</body>
+</html>
